@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* Auto switch bg and text based on dark mode */
+    @apply bg-paper text-ink-black dark:bg-night dark:text-starlight min-h-screen font-sans antialiased selection:bg-brand-primary selection:text-white;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif tracking-tight text-ink-black dark:text-starlight;
+  }
+}
+
+@layer components {
+
+  /* Classic Editorial Card Style */
+  .glass-card {
+    /* Dark mode: dark card bg, dark border */
+    @apply bg-white dark:bg-dark-card border border-classic-border dark:border-dark-border rounded-none shadow-sm hover:shadow-md transition-all duration-300 p-8;
+  }
+
+  /* Inputs */
+  .input-field {
+    @apply w-full bg-white dark:bg-slate-800 border-b-2 border-classic-border dark:border-dark-border rounded-none px-4 py-3 focus:border-brand-primary dark:focus:border-brand-primary-dark outline-none transition-all placeholder-gray-400 dark:placeholder-slate-500 font-serif text-lg text-ink-black dark:text-starlight;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-brand-primary dark:bg-brand-primary-dark text-white font-sans font-medium uppercase tracking-widest text-xs py-4 px-8 hover:bg-ink-black dark:hover:bg-blue-600 transition-colors rounded-none shadow-none;
+  }
+
+  /* Sidebar Navigation Items */
+  .nav-item {
+    @apply flex items-center space-x-3 text-ink-light dark:text-moonlight hover:text-brand-primary dark:hover:text-brand-primary-dark hover:bg-gray-100 dark:hover:bg-slate-800 px-6 py-4 transition-colors font-medium cursor-pointer border-l-4 border-transparent;
+  }
+
+  .nav-item.active {
+    @apply text-brand-primary dark:text-brand-primary-dark bg-white dark:bg-slate-800/50 border-brand-primary dark:border-brand-primary-dark;
+  }
+}

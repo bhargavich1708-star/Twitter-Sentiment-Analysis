@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+nltk
+pandas
+python-multipart
+easyocr
+opencv-python-headless
